@@ -1,0 +1,360 @@
+Screens:
+  scrSent:
+    Properties:
+      Fill: =cPage
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - lblCrumbSent:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =32
+            Size: =11
+            Text: ="Find a tutor  /  " & varLastBooking.TutorName & "  /  Request sent"
+            Width: =700
+            X: =32
+            Y: =24
+      - shpBanner:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Color: =cInk
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =392
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =11
+            Text: =""
+            Width: =1136
+            X: =32
+            Y: =72
+      - circCheck:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =Color.White
+            Height: =64
+            Width: =64
+            X: =72
+            Y: =108
+      - lblCheck:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =64
+            Size: =24
+            Text: ="✓"
+            Width: =64
+            X: =72
+            Y: =108
+      - lblSentTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.Georgia
+            Height: =44
+            Size: =26
+            Text: ="Request sent to " & First(Split(varLastBooking.TutorName, " ")).Value
+            Width: =960
+            X: =160
+            Y: =104
+      - lblSentDetails:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =32
+            Size: =12
+            Text: =Text(varLastBooking.SessionDate, "ddd d mmm") & " · " & varLastBooking.SlotTime & " – " & Text(Value(Left(varLastBooking.SlotTime, 2)) + 1, "00") & Right(varLastBooking.SlotTime, 3) & " · " & varLastBooking.Mode.Value & " · " & varLastBooking.Title
+            Width: =960
+            X: =160
+            Y: =150
+      - stepSent:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#2F6B74")
+            BorderThickness: =1
+            Color: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#2F6B74")
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="✓  Request sent"
+            Width: =256
+            X: =72
+            Y: =212
+      - stepConfirm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =Color.White
+            BorderThickness: =1
+            Color: =cPrimary
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="●  " & First(Split(varLastBooking.TutorName, " ")).Value & " confirms"
+            Width: =256
+            X: =340
+            Y: =212
+      - stepInvite:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#4E8790")
+            BorderThickness: =1
+            Color: =ColorValue("#D7E8E7")
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="○  Teams invite arrives"
+            Width: =256
+            X: =608
+            Y: =212
+      - stepSession:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#4E8790")
+            BorderThickness: =1
+            Color: =ColorValue("#D7E8E7")
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="○  Session & feedback"
+            Width: =256
+            X: =876
+            Y: =212
+      - lblSentNote:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =32
+            Size: =12
+            Text: ="We'll email you as soon as " & First(Split(varLastBooking.TutorName, " ")).Value & " responds. If they can't make it, we'll suggest other times."
+            Width: =1056
+            X: =72
+            Y: =288
+      - btnBookAnother:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =48
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Navigate(ScrBook, ScreenTransition.Fade)
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =12
+            Text: ="Book another session"
+            Width: =240
+            X: =72
+            Y: =368
+      - btnMyBookings:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =Color.White
+            BorderThickness: =1
+            Color: =Color.White
+            Fill: =cPrimary
+            Height: =48
+            HoverColor: =Color.White
+            HoverFill: =ColorValue("#2F6B74")
+            OnSelect: =Launch("https://uogcloud.sharepoint.com/sites/COMP1612-CourseWork-Stutor-S-CAM/Lists/Bookings/AllItems.aspx?viewid=c7b6200f%2Da5ab%2D4cbe%2Dae0e%2D2217f4bbed39")
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =12
+            Text: ="See my bookings"
+            Width: =200
+            X: =328
+            Y: =368
+      - shpDetails:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =452
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =""
+            Width: =1136
+            X: =32
+            Y: =496
+      - lblDetailsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Size: =20
+            Text: ="Booking details"
+            Width: =600
+            X: =72
+            Y: =528
+      - lblKey1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Tutor"
+            Width: =180
+            X: =72
+            Y: =588
+      - lblVal1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varLastBooking.TutorName & " (" & varLastBooking.TutorEmail & ")"
+            Width: =868
+            X: =260
+            Y: =588
+      - lblKey2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Date & time"
+            Width: =180
+            X: =72
+            Y: =640
+      - lblVal2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =Text(varLastBooking.SessionDate, "dddd d mmmm yyyy") & " · " & varLastBooking.SlotTime & " – " & Text(Value(Left(varLastBooking.SlotTime, 2)) + 1, "00") & Right(varLastBooking.SlotTime, 3)
+            Width: =868
+            X: =260
+            Y: =640
+      - lblKey3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Subject"
+            Width: =180
+            X: =72
+            Y: =692
+      - lblVal3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varLastBooking.Subject
+            Width: =868
+            X: =260
+            Y: =692
+      - lblKey4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Topic"
+            Width: =180
+            X: =72
+            Y: =744
+      - lblVal4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varLastBooking.Title
+            Width: =868
+            X: =260
+            Y: =744
+      - lblKey5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Meeting"
+            Width: =180
+            X: =72
+            Y: =796
+      - lblVal5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =If(varLastBooking.Mode.Value = "Online", "Online – Teams link sent once confirmed", "In person – location sent once confirmed")
+            Width: =868
+            X: =260
+            Y: =796
+      - lblKey6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Your notes"
+            Width: =180
+            X: =72
+            Y: =848
+      - lblVal6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =If(IsBlank(varLastBooking.Notes), "—", varLastBooking.Notes)
+            Width: =868
+            X: =260
+            Y: =848
+      - lblKeyStatus:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =32
+            Size: =11
+            Text: ="Status"
+            Width: =180
+            X: =72
+            Y: =900
+      - pillStatus:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Color: =ColorValue("#7A2E0B")
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#FBE3C4")
+            Height: =32
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Size: =11
+            Text: ="Pending"
+            Width: =150
+            X: =260
+            Y: =898

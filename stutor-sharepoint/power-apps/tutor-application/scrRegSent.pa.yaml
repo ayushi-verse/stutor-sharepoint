@@ -1,0 +1,358 @@
+Screens:
+  scrRegSent:
+    Properties:
+      Fill: =cPage
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - lblCrumbSent:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =32
+            Size: =11
+            Text: ="Home  /  Become a tutor  /  Application sent"
+            Width: =700
+            X: =32
+            Y: =24
+      - shpBanner:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Color: =cInk
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =392
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =11
+            Text: =""
+            Width: =1136
+            X: =32
+            Y: =72
+      - circCheck:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =Color.White
+            Height: =64
+            Width: =64
+            X: =72
+            Y: =108
+      - lblCheck:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =64
+            Size: =24
+            Text: ="✓"
+            Width: =64
+            X: =72
+            Y: =108
+      - lblSentTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.Georgia
+            Height: =44
+            Size: =26
+            Text: ="Thanks, " & First(Split(varApp.Title, " ")).Value & ". Your application is in."
+            Width: =960
+            X: =160
+            Y: =104
+      - lblSentDetails:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =32
+            Size: =12
+            Text: =Concat(varApp.Subjects, Value, ", ") & " · " & Concat(varApp.Levels, Value, ", ") & " · " & varApp.Modes.Value & " · " & CountRows(colSlots) & " slots a week"
+            Width: =960
+            X: =160
+            Y: =150
+      - stepSent:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#2F6B74")
+            BorderThickness: =1
+            Color: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#2F6B74")
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="✓  Application sent"
+            Width: =256
+            X: =72
+            Y: =212
+      - stepReview:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =Color.White
+            BorderThickness: =1
+            Color: =cPrimary
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="●  Coordinator reviews"
+            Width: =256
+            X: =340
+            Y: =212
+      - stepEmail:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#4E8790")
+            BorderThickness: =1
+            Color: =ColorValue("#D7E8E7")
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="○  Approval email"
+            Width: =256
+            X: =608
+            Y: =212
+      - stepBook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#4E8790")
+            BorderThickness: =1
+            Color: =ColorValue("#D7E8E7")
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =52
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: ="○  Students can book you"
+            Width: =256
+            X: =876
+            Y: =212
+      - lblSentNote:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =48
+            Size: =12
+            Text: ="The Peer Tutoring Coordinator usually replies within a few working days. Once you're approved, you'll appear on Book a session with the times you chose."
+            Width: =1056
+            X: =72
+            Y: =288
+      - btnHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =48
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Launch("PASTE-YOUR-SITE-HOME-LINK-HERE")
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =12
+            Text: ="Back to home"
+            Width: =200
+            X: =72
+            Y: =368
+      - shpDetails:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =520
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =""
+            Width: =1136
+            X: =32
+            Y: =496
+      - lblDetailsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Size: =20
+            Text: ="Your application"
+            Width: =600
+            X: =72
+            Y: =528
+      - lblKey1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Name"
+            Width: =180
+            X: =72
+            Y: =588
+      - lblVal1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varApp.Title & " (" & varApp.Email & ")"
+            Width: =868
+            X: =260
+            Y: =588
+      - lblKey2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Course"
+            Width: =180
+            X: =72
+            Y: =640
+      - lblVal2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varApp.'Course ' & " · " & varApp.YearOfStudy.Value
+            Width: =868
+            X: =260
+            Y: =640
+      - lblKey3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Subjects"
+            Width: =180
+            X: =72
+            Y: =692
+      - lblVal3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =Concat(varApp.Subjects, Value, ", ")
+            Width: =868
+            X: =260
+            Y: =692
+      - lblKey4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Levels"
+            Width: =180
+            X: =72
+            Y: =744
+      - lblVal4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =Concat(varApp.Levels, Value, ", ")
+            Width: =868
+            X: =260
+            Y: =744
+      - lblKey5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="How you tutor"
+            Width: =180
+            X: =72
+            Y: =796
+      - lblVal5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varApp.Modes.Value
+            Width: =868
+            X: =260
+            Y: =796
+      - lblKey6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Weekly slots"
+            Width: =180
+            X: =72
+            Y: =848
+      - lblVal6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =Concat(colSlots, Left(Day, 3) & " " & Time, "   ·   ")
+            Width: =868
+            X: =260
+            Y: =848
+      - lblKey7:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="Bio"
+            Width: =180
+            X: =72
+            Y: =900
+      - lblVal7:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =12
+            Text: =varApp.Bio
+            Width: =868
+            X: =260
+            Y: =900
+      - lblKeyStatus:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =32
+            Size: =11
+            Text: ="Status"
+            Width: =180
+            X: =72
+            Y: =956
+      - pillStatus:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Color: =ColorValue("#7A2E0B")
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#FBE3C4")
+            Height: =32
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Size: =11
+            Text: ="Pending review"
+            Width: =170
+            X: =260
+            Y: =954

@@ -1,0 +1,4 @@
+Name,Email,Course,YearOfStudy,Subjects,Levels,Modes,Bio,Status,LastEmailed
+Alex Morgan,tutor1@example.ac.uk,BSc Computer Science,3rd Year,SQL;Databases,1st Year;2nd Year,Online,"Final-year student who loves making SQL click.",Approved,Approved
+Priya Shah,tutor2@example.ac.uk,MSc Data Science,MSc,Risk Analysis,2nd Year;3rd Year,Online;In Campus,"Happy to help with risk registers and scoring.",Approved,Approved
+Sam Lee,tutor3@example.ac.uk,BA Business,2nd Year,Business,1st Year,In Campus,"Business student, patient explainer.",Pending,

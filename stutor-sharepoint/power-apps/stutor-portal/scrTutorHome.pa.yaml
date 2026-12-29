@@ -1,0 +1,1084 @@
+Screens:
+  scrTutorHome:
+    Properties:
+      BackgroundImage: ='stutor-tutor-bg'
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =If(IsBlank(varTutor), Set(varTutor, If(IsBlank(LookUp('Tutor List', Email = Lower(User().Email) && (Status.Value = "Accepted" || Status.Value = "Approved"))), First(Filter('Tutor List', Status.Value = "Accepted" || Status.Value = "Approved")), LookUp('Tutor List', Email = Lower(User().Email) && (Status.Value = "Accepted" || Status.Value = "Approved"))))); Reset(ddViewAs); Select(btnTReload)
+    Children:
+      - btnReqDecline1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#9A3412")
+            BorderThickness: =1
+            Color: =ColorValue("#9A3412")
+            Fill: =Color.White
+            HoverColor: =ColorValue("#9A3412")
+            HoverFill: =ColorValue("#F6E1E1")
+            OnSelect: |-
+              =With({r: Last(FirstN(colReq, 1))}, Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Declined"}}); Notify("Request declined.", NotificationType.Information); Select(btnTReload))
+            PressedFill: =ColorValue("#F6E1E1")
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Decline"
+            Visible: =CountRows(colReq) >= 1
+            Width: =132
+            X: =452
+            Y: =612
+      - btnReqConfirm1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: |-
+              =With({r: Last(FirstN(colReq, 1))}, Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Confirmed"}}); Notify("Session confirmed.", NotificationType.Success); Select(btnTReload))
+            PressedFill: =cAccent
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Confirm"
+            Visible: =CountRows(colReq) >= 1
+            Width: =140
+            X: =600
+            Y: =612
+      - shpReq2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =170
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colReq) >= 2
+            Width: =676
+            X: =64
+            Y: =674
+      - circReq2:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =cTaken
+            Height: =44
+            Visible: =CountRows(colReq) >= 2
+            Width: =44
+            X: =84
+            Y: =692
+      - lblReqIni2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =44
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colReq, 2))}, Upper(Left(Substitute(r.StudentName, "[", ""), 2)))
+            Visible: =CountRows(colReq) >= 2
+            Width: =44
+            X: =84
+            Y: =692
+      - lblReqTopic2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colReq, 2))}, r.Title)
+            Visible: =CountRows(colReq) >= 2
+            Width: =470
+            X: =142
+            Y: =690
+      - lblReqSub2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colReq, 2))}, r.StudentName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colReq) >= 2
+            Width: =470
+            X: =142
+            Y: =716
+      - btnReqPill2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#FBE3C4")
+            BorderThickness: =0
+            Color: =ColorValue("#7A2E0B")
+            DisabledColor: =ColorValue("#7A2E0B")
+            DisabledFill: =ColorValue("#FBE3C4")
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#FBE3C4")
+            Height: =26
+            RadiusBottomLeft: =13
+            RadiusBottomRight: =13
+            RadiusTopLeft: =13
+            RadiusTopRight: =13
+            Size: =9
+            Text: ="Pending"
+            Visible: =CountRows(colReq) >= 2
+            Width: =90
+            X: =630
+            Y: =701
+      - lblReqNote2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Fill: =cPage
+            PaddingLeft: =14
+            PaddingRight: =14
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colReq, 2))}, UniChar(8220) & If(IsBlank(r.Notes), "No notes added.", r.Notes) & UniChar(8221))
+            Visible: =CountRows(colReq) >= 2
+            Width: =636
+            X: =84
+            Y: =750
+      - btnReqDecline2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#9A3412")
+            BorderThickness: =1
+            Color: =ColorValue("#9A3412")
+            Fill: =Color.White
+            HoverColor: =ColorValue("#9A3412")
+            HoverFill: =ColorValue("#F6E1E1")
+            OnSelect: |-
+              =With({r: Last(FirstN(colReq, 2))}, Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Declined"}}); Notify("Request declined.", NotificationType.Information); Select(btnTReload))
+            PressedFill: =ColorValue("#F6E1E1")
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Decline"
+            Visible: =CountRows(colReq) >= 2
+            Width: =132
+            X: =452
+            Y: =798
+      - btnReqConfirm2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: |-
+              =With({r: Last(FirstN(colReq, 2))}, Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Confirmed"}}); Notify("Session confirmed.", NotificationType.Success); Select(btnTReload))
+            PressedFill: =cAccent
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Confirm"
+            Visible: =CountRows(colReq) >= 2
+            Width: =140
+            X: =600
+            Y: =798
+      - lblReqMore:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =30
+            Size: =10
+            Text: ="+ " & (CountRows(colReq) - 2) & " more in All my bookings"
+            Visible: =CountRows(colReq) > 2
+            Width: =676
+            X: =64
+            Y: =862
+      - lblNoSlots:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =10
+            Text: ="No weekly slots yet. Add one below."
+            Visible: =IsEmpty(colTSlots)
+            Width: =316
+            X: =824
+            Y: =540
+      - btnSlotT1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cPrimary
+            DisabledColor: =cPrimary
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            PaddingLeft: =18
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colTSlots, 1))}, First(s.Day).Value & "   ·   " & s.'Slot Time')
+            Visible: =CountRows(colTSlots) >= 1
+            Width: =316
+            X: =824
+            Y: =530
+      - btnSlotDel1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =RGBA(0, 0, 0, 0)
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: |-
+              =With({s: Last(FirstN(colTSlots, 1))}, Remove(Availability, LookUp(Availability, ID = s.ID)); Select(btnTReload))
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="×"
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colTSlots) >= 1
+            Width: =40
+            X: =1092
+            Y: =538
+      - btnSlotT2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cPrimary
+            DisabledColor: =cPrimary
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            PaddingLeft: =18
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colTSlots, 2))}, First(s.Day).Value & "   ·   " & s.'Slot Time')
+            Visible: =CountRows(colTSlots) >= 2
+            Width: =316
+            X: =824
+            Y: =596
+      - btnSlotDel2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =RGBA(0, 0, 0, 0)
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: |-
+              =With({s: Last(FirstN(colTSlots, 2))}, Remove(Availability, LookUp(Availability, ID = s.ID)); Select(btnTReload))
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="×"
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colTSlots) >= 2
+            Width: =40
+            X: =1092
+            Y: =604
+      - btnSlotT3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cPrimary
+            DisabledColor: =cPrimary
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            PaddingLeft: =18
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colTSlots, 3))}, First(s.Day).Value & "   ·   " & s.'Slot Time')
+            Visible: =CountRows(colTSlots) >= 3
+            Width: =316
+            X: =824
+            Y: =662
+      - btnSlotDel3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =RGBA(0, 0, 0, 0)
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: |-
+              =With({s: Last(FirstN(colTSlots, 3))}, Remove(Availability, LookUp(Availability, ID = s.ID)); Select(btnTReload))
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="×"
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colTSlots) >= 3
+            Width: =40
+            X: =1092
+            Y: =670
+      - btnSlotT4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cPrimary
+            DisabledColor: =cPrimary
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            PaddingLeft: =18
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colTSlots, 4))}, First(s.Day).Value & "   ·   " & s.'Slot Time')
+            Visible: =CountRows(colTSlots) >= 4
+            Width: =316
+            X: =824
+            Y: =728
+      - btnSlotDel4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =RGBA(0, 0, 0, 0)
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: |-
+              =With({s: Last(FirstN(colTSlots, 4))}, Remove(Availability, LookUp(Availability, ID = s.ID)); Select(btnTReload))
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="×"
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colTSlots) >= 4
+            Width: =40
+            X: =1092
+            Y: =736
+      - lblMoreSlots:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =24
+            Size: =9
+            Text: ="+ " & (CountRows(colTSlots) - 4) & " more slots"
+            Visible: =CountRows(colTSlots) > 4
+            Width: =316
+            X: =824
+            Y: =792
+      - ddTDay:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            ChevronBackground: =Color.White
+            ChevronFill: =cPrimary
+            Color: =cInk
+            Height: =44
+            Items: =Choices(Availability.Day)
+            Items.Value: =Value
+            SelectionFill: =cPrimary
+            Size: =11
+            Width: =200
+            X: =824
+            Y: =860
+      - ddTTime:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            ChevronBackground: =Color.White
+            ChevronFill: =cPrimary
+            Color: =cInk
+            Default: ="14:00"
+            Height: =44
+            Items: =["09:00", "10:00", "11:00", "12:00", "12:30", "13:00", "14:00", "14:30", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"]
+            Items.Value: =Value
+            SelectionFill: =cPrimary
+            Size: =11
+            Width: =108
+            X: =1032
+            Y: =860
+      - btnTAddSlot:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =44
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =If(!IsBlank(LookUp(colTSlots, First(Day).Value = ddTDay.Selected.Value && 'Slot Time' = ddTTime.Selected.Value)), Notify("You already have that slot.", NotificationType.Warning), Patch(Availability, Defaults(Availability), {Title: varTutor.Email, Day: Table({Value: ddTDay.Selected.Value}), 'Slot Time': ddTTime.Selected.Value}); Notify("Slot added.", NotificationType.Success); Select(btnTReload))
+            PressedFill: =cTint
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =10
+            Text: ="+ Add slot"
+            Width: =316
+            X: =824
+            Y: =912
+      - lblNoTUp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="No confirmed sessions coming up."
+            Visible: =IsEmpty(colTUp)
+            Width: =676
+            X: =64
+            Y: =1080
+      - shpTUp1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =76
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTUp) >= 1
+            Width: =676
+            X: =64
+            Y: =1066
+      - shpTUpDate1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTUp) >= 1
+            Width: =52
+            X: =82
+            Y: =1076
+      - lblTUpDow1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =16
+            Size: =7
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 1))}, Upper(Text(r.SessionDate, "ddd")))
+            Visible: =CountRows(colTUp) >= 1
+            Width: =52
+            X: =82
+            Y: =1080
+      - lblTUpDay1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =30
+            Size: =16
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 1))}, Day(r.SessionDate))
+            Visible: =CountRows(colTUp) >= 1
+            Width: =52
+            X: =82
+            Y: =1096
+      - lblTUpTopic1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 1))}, r.Title)
+            Visible: =CountRows(colTUp) >= 1
+            Width: =430
+            X: =150
+            Y: =1080
+      - lblTUpSub1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 1))}, r.StudentName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colTUp) >= 1
+            Width: =430
+            X: =150
+            Y: =1106
+      - btnTUpTeams1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =With({r: Last(FirstN(colTUp, 1))}, If(IsBlank(r.TeamsLink), Notify("Add a Teams link to this booking in the Bookings list.", NotificationType.Information), Launch(r.TeamsLink)))
+            PressedFill: =cTint
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Join on Teams"
+            Visible: =CountRows(colTUp) >= 1
+            Width: =128
+            X: =598
+            Y: =1084
+      - shpTUp2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =76
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTUp) >= 2
+            Width: =676
+            X: =64
+            Y: =1154
+      - shpTUpDate2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =56
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTUp) >= 2
+            Width: =52
+            X: =82
+            Y: =1164
+      - lblTUpDow2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =16
+            Size: =7
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 2))}, Upper(Text(r.SessionDate, "ddd")))
+            Visible: =CountRows(colTUp) >= 2
+            Width: =52
+            X: =82
+            Y: =1168
+      - lblTUpDay2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =30
+            Size: =16
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 2))}, Day(r.SessionDate))
+            Visible: =CountRows(colTUp) >= 2
+            Width: =52
+            X: =82
+            Y: =1184
+      - lblTUpTopic2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 2))}, r.Title)
+            Visible: =CountRows(colTUp) >= 2
+            Width: =430
+            X: =150
+            Y: =1168
+      - lblTUpSub2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colTUp, 2))}, r.StudentName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colTUp) >= 2
+            Width: =430
+            X: =150
+            Y: =1194
+      - btnTUpTeams2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =With({r: Last(FirstN(colTUp, 2))}, If(IsBlank(r.TeamsLink), Notify("Add a Teams link to this booking in the Bookings list.", NotificationType.Information), Launch(r.TeamsLink)))
+            PressedFill: =cTint
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: ="Join on Teams"
+            Visible: =CountRows(colTUp) >= 2
+            Width: =128
+            X: =598
+            Y: =1172
+      - lblTFBStars:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#C98A1B")
+            Height: =34
+            Size: =18
+            Text: |-
+              =With({f: Last(colTFB)}, Left("★★★★★", f.Rating) & Left("☆☆☆☆☆", 5 - f.Rating))
+            Visible: =!IsEmpty(colTFB)
+            Width: =316
+            X: =824
+            Y: =1050
+      - lblTFBComment:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =128
+            Size: =15
+            Text: |-
+              =With({f: Last(colTFB)}, UniChar(8220) & f.Comment & UniChar(8221))
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =!IsEmpty(colTFB)
+            Width: =316
+            X: =824
+            Y: =1090
+      - lblTFBTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cAccent
+            Height: =26
+            Size: =9
+            Text: |-
+              =With({f: Last(colTFB)}, f.Title)
+            Visible: =!IsEmpty(colTFB)
+            Width: =316
+            X: =824
+            Y: =1224
+      - lblTFBNone:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Font: =Font.Georgia
+            Height: =100
+            Size: =14
+            Text: ="No feedback yet. It appears here after students rate a session."
+            Visible: =IsEmpty(colTFB)
+            Width: =316
+            X: =824
+            Y: =1060
+      - lblTSubj:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =70
+            Size: =10
+            Text: =Concat(varTutor.Subjects, Value, ", ")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =200
+            X: =316
+            Y: =1354
+      - lblTMode:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =30
+            Size: =10
+            Text: =varTutor.Modes.Value
+            VerticalAlign: =VerticalAlign.Top
+            Width: =160
+            X: =530
+            Y: =1354
+      - lblTBio:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =84
+            Size: =9
+            Text: =If(IsBlank(varTutor.Bio), "No bio yet.", varTutor.Bio)
+            VerticalAlign: =VerticalAlign.Top
+            Width: =300
+            X: =700
+            Y: =1354
+      - btnTEditProfile:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =44
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Launch(urlTutorList & "/DispForm.aspx?ID=" & varTutor.ID)
+            PressedFill: =cTint
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =10
+            Text: ="Edit profile"
+            Width: =128
+            X: =1020
+            Y: =1352
+      - btnTReload:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Height: =10
+            OnSelect: =ClearCollect(colTBk, Filter(Bookings, TutorEmail = varTutor.Email)); ClearCollect(colReq, Sort(Filter(colTBk, Status.Value = "Pending"), SessionDate, SortOrder.Ascending)); ClearCollect(colTUp, Sort(Filter(colTBk, Status.Value = "Confirmed" && SessionDate >= Today()), SessionDate, SortOrder.Ascending)); ClearCollect(colTFB, Filter(Feedback, TutorEmail = varTutor.Email)); ClearCollect(colTSlots, Filter(Availability, Title = varTutor.Email))
+            Text: ="reload"
+            Visible: =false
+            Width: =10
+      - btnSwitchT:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Navigate(scrSignUp, ScreenTransition.Fade)
+            PressedFill: =cTint
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =9
+            Text: ="Switch role"
+            Width: =112
+            X: =500
+            Y: =22
+      - lblViewAs:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =cMuted
+            Height: =32
+            Size: =9
+            Text: ="Demo  ·  viewing as"
+            Width: =250
+            X: =640
+            Y: =24
+      - ddViewAs:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            ChevronBackground: =Color.White
+            ChevronFill: =cPrimary
+            Color: =cInk
+            Default: =varTutor.Title
+            Items: =Filter('Tutor List', Status.Value = "Accepted" || Status.Value = "Approved")
+            Items.Value: =Title
+            OnChange: =Set(varTutor, ddViewAs.Selected); Select(btnTReload)
+            SelectionFill: =cPrimary
+            Size: =11
+            Width: =268
+            X: =900
+            Y: =20
+      - lblTHello:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.Georgia
+            Height: =60
+            Size: =28
+            Text: ="Welcome back, " & First(Split(varTutor.Title, " ")).Value
+            Width: =740
+            X: =72
+            Y: =108
+      - lblTHelloSub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =32
+            Size: =11
+            Text: =If(IsEmpty(colReq), "No requests waiting right now.", CountRows(colReq) & If(CountRows(colReq) = 1, " booking request is", " booking requests are") & " waiting for you.")
+            Width: =740
+            X: =72
+            Y: =170
+      - btnTEditAvail:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =48
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Notify("Use 'Add a slot' on the right to add your weekly times, or × to remove one.", NotificationType.Information)
+            PressedFill: =cTint
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =11
+            Text: ="Edit availability"
+            Width: =170
+            X: =820
+            Y: =138
+      - btnTAllBk:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#8FC1C0")
+            BorderThickness: =1
+            Color: =Color.White
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =48
+            HoverColor: =Color.White
+            HoverFill: =RGBA(255, 255, 255, 0.12)
+            OnSelect: =Launch(urlBookings & "?FilterField1=TutorEmail&FilterValue1=" & EncodeUrl(varTutor.Email))
+            PressedFill: =RGBA(255, 255, 255, 0.2)
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =10
+            Text: ="All my bookings"
+            Width: =140
+            X: =1004
+            Y: =138
+      - lblTStatReq:
+          Control: Label@2.5.1
+          Properties:
+            Color: =If(CountRows(colReq) > 0, ColorValue("#7A2E0B"), cInk)
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountRows(colReq)
+            Width: =220
+            X: =56
+            Y: =330
+      - lblTStatUp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountRows(colTUp)
+            Width: =220
+            X: =346
+            Y: =330
+      - lblTStatDone:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountIf(colTBk, Status.Value = "Completed")
+            Width: =220
+            X: =636
+            Y: =330
+      - lblTStatRate:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =If(IsEmpty(colTFB), "–", Text(Average(colTFB, Rating), "0.0"))
+            Width: =220
+            X: =926
+            Y: =330
+      - lblNoReq:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cMuted
+            Size: =12
+            Text: ="You're all caught up. New requests will appear here."
+            Visible: =IsEmpty(colReq)
+            Width: =676
+            X: =64
+            Y: =640
+      - shpReq1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =170
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colReq) >= 1
+            Width: =676
+            X: =64
+            Y: =488
+      - circReq1:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =cTaken
+            Height: =44
+            Visible: =CountRows(colReq) >= 1
+            Width: =44
+            X: =84
+            Y: =506
+      - lblReqIni1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =44
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colReq, 1))}, Upper(Left(Substitute(r.StudentName, "[", ""), 2)))
+            Visible: =CountRows(colReq) >= 1
+            Width: =44
+            X: =84
+            Y: =506
+      - lblReqTopic1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colReq, 1))}, r.Title)
+            Visible: =CountRows(colReq) >= 1
+            Width: =470
+            X: =142
+            Y: =504
+      - lblReqSub1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colReq, 1))}, r.StudentName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colReq) >= 1
+            Width: =470
+            X: =142
+            Y: =530
+      - btnReqPill1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#FBE3C4")
+            BorderThickness: =0
+            Color: =ColorValue("#7A2E0B")
+            DisabledColor: =ColorValue("#7A2E0B")
+            DisabledFill: =ColorValue("#FBE3C4")
+            DisplayMode: =DisplayMode.View
+            Fill: =ColorValue("#FBE3C4")
+            Height: =26
+            RadiusBottomLeft: =13
+            RadiusBottomRight: =13
+            RadiusTopLeft: =13
+            RadiusTopRight: =13
+            Size: =9
+            Text: ="Pending"
+            Visible: =CountRows(colReq) >= 1
+            Width: =90
+            X: =630
+            Y: =515
+      - lblReqNote1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Fill: =cPage
+            PaddingLeft: =14
+            PaddingRight: =14
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colReq, 1))}, UniChar(8220) & If(IsBlank(r.Notes), "No notes added.", r.Notes) & UniChar(8221))
+            Visible: =CountRows(colReq) >= 1
+            Width: =636
+            X: =84
+            Y: =564

@@ -1,0 +1,797 @@
+Screens:
+  ScrBook:
+    Properties:
+      BackgroundImage: ='stutor-book-bg'
+      Fill: =RGBA(241, 244, 249, 1)
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =If(IsBlank(varTutor), Set(varTutor, First(Filter('Tutor List', Status.Value = "Approved"))));
+    Children:
+      - btnReload:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(59, 163, 158, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            OnSelect: |-
+              =If(IsBlank(varWeekStart), Set(varWeekStart, DateAdd(Today(), -(Weekday(Today(), StartOfWeek.Monday) - 1), TimeUnit.Days)));
+              ClearCollect(colAvail, Filter(Availability, Title = varTutor.Email));
+              ClearCollect(colTaken, Filter(Bookings, TutorEmail = varTutor.Email && SessionDate >= varWeekStart && SessionDate < DateAdd(varWeekStart, 7, TimeUnit.Days) && (Status.Value = "Pending" || Status.Value = "Confirmed")))
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Visible: =false
+            X: =40
+            Y: =40
+      - lblCrumb:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =32
+            Size: =11
+            Text: ="Find a tutor  /  " & varTutor.Title
+            Width: =500
+            X: =32
+            Y: =24
+      - ddTutor:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            Default: =varTutor.Title
+            Items: =Filter('Tutor List', Status.Value = "Approved")
+            Items.Value: =Title
+            OnChange: =Set(varTutor, ddTutor.Selected); Set(varDay, If(false, Today())); Set(varSlot, ""); Select(btnReload)
+            Width: =300
+            X: =868
+            Y: =20
+      - circAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =cTint
+            Height: =72
+            Width: =72
+            X: =64
+            Y: =104
+      - lblInitials:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =72
+            Size: =20
+            Text: =If(CountRows(Split(varTutor.Title, " ")) > 1, Upper(Left(varTutor.Title, 1) & Left(Last(Split(varTutor.Title, " ")).Value, 1)), Upper(Left(varTutor.Title, 2)))
+            Width: =72
+            X: =64
+            Y: =104
+      - lblName:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Size: =20
+            Text: =varTutor.Title
+            Width: =208
+            X: =152
+            Y: =104
+      - lblCourse:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =44
+            Size: =11
+            Text: =varTutor.'Course ' & " · " & varTutor.YearOfStudy.Value
+            VerticalAlign: =VerticalAlign.Top
+            Width: =208
+            X: =152
+            Y: =144
+      - lblRating:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =11
+            Text: |-
+              =With({fb: Filter(Feedback, TutorEmail = varTutor.Email)}, If(IsEmpty(fb), "New tutor", "★ " & Text(Average(fb, Rating), "0.0") & " · " & CountRows(fb) & " reviews") & " · " & CountRows(Filter(Bookings, TutorEmail = varTutor.Email && Status.Value = "Completed")) & " sessions")
+            Width: =296
+            X: =64
+            Y: =196
+      - lblBio:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =140
+            Size: =11
+            Text: =varTutor.Bio
+            VerticalAlign: =VerticalAlign.Top
+            Width: =296
+            X: =64
+            Y: =236
+      - lblSubjectsKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =48
+            Size: =10
+            Text: ="Subjects"
+            VerticalAlign: =VerticalAlign.Top
+            Width: =80
+            X: =64
+            Y: =392
+      - lblSubjects:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =48
+            Size: =11
+            Text: =Concat(varTutor.Subjects, Value, ", ")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =208
+            X: =152
+            Y: =392
+      - lblLevelsKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =48
+            Size: =10
+            Text: ="Levels"
+            VerticalAlign: =VerticalAlign.Top
+            Width: =80
+            X: =64
+            Y: =452
+      - lblLevels:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =48
+            Size: =11
+            Text: =Concat(varTutor.Levels, Value, ", ")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =208
+            X: =152
+            Y: =452
+      - lblSessionsKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =48
+            Size: =10
+            Text: ="Sessions"
+            VerticalAlign: =VerticalAlign.Top
+            Width: =80
+            X: =64
+            Y: =512
+      - lblSessions:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =48
+            Size: =11
+            Text: ="60 min · " & varTutor.Modes.Value
+            VerticalAlign: =VerticalAlign.Top
+            Width: =208
+            X: =152
+            Y: =512
+      - lblQuote:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =112
+            Text: |-
+              =With({f: First(Sort(Filter(Feedback, TutorEmail = varTutor.Email), Created, SortOrder.Descending))}, If(IsBlank(f), "No reviews yet.", "“" & f.Comment & "”"))
+            VerticalAlign: =VerticalAlign.Top
+            Width: =296
+            X: =64
+            Y: =720
+      - btnDay1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 0, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 0, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 0, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 0, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 0, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 0, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 0, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 0, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =456
+            Y: =284
+      - btnDay2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 1, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 1, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 1, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 1, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 1, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 1, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 1, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 1, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =553
+            Y: =284
+      - btnDay3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 2, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 2, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 2, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 2, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 2, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 2, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 2, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 2, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =650
+            Y: =284
+      - btnDay4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 3, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 3, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 3, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 3, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 3, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 3, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 3, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 3, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =747
+            Y: =284
+      - btnDay5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 4, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 4, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 4, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 4, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 4, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 4, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 4, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 4, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =844
+            Y: =284
+      - btnDay6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 5, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 5, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 5, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 5, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 5, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 5, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 5, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 5, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =941
+            Y: =284
+      - btnDay7:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(DateAdd(varWeekStart, 6, TimeUnit.Days) = varDay, cPrimary, cLine)
+            BorderThickness: =1
+            Color: =If(DateAdd(varWeekStart, 6, TimeUnit.Days) = varDay, Color.White, cInk)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cPage
+            DisplayMode: |-
+              =With({d: DateAdd(varWeekStart, 6, TimeUnit.Days)}, If(IsBlank(d) || d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, DisplayMode.Disabled, DisplayMode.Edit))
+            Fill: =If(DateAdd(varWeekStart, 6, TimeUnit.Days) = varDay, cPrimary, Color.White)
+            Height: =84
+            HoverColor: =If(DateAdd(varWeekStart, 6, TimeUnit.Days) = varDay, Color.White, cInk)
+            HoverFill: =If(DateAdd(varWeekStart, 6, TimeUnit.Days) = varDay, cPrimary, cTint)
+            OnSelect: |-
+              =Set(varDay, DateAdd(varWeekStart, 6, TimeUnit.Days)); Set(varSlot, ""); ClearCollect(colDaySlots, ForAll(Sort(Filter(colAvail, Text(varDay, "dddd", "en-GB") in Day.Value), 'Slot Time') As s, {Start: s.'Slot Time', Taken: !IsBlank(LookUp(colTaken, SessionDate = varDay && SlotTime = s.'Slot Time'))}))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: |-
+              =With({d: DateAdd(varWeekStart, 6, TimeUnit.Days)}, Upper(Text(d, "ddd")) & Char(10) & Day(d) & Char(10) & If(d < Today() || CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d)) <= 0, "—", (CountRows(Filter(colAvail, Text(d, "dddd", "en-GB") in Day.Value)) - CountRows(Filter(colTaken, SessionDate = d))) & " free"))
+            Width: =89
+            X: =1038
+            Y: =284
+      - btnSlot1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 1)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 1)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 1)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 1)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 1)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 1)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 1)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 1))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 1
+            Width: =106
+            X: =456
+            Y: =392
+      - btnSlot2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 2)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 2)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 2)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 2)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 2)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 2)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 2)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 2))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 2
+            Width: =106
+            X: =570
+            Y: =392
+      - btnSlot3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 3)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 3)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 3)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 3)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 3)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 3)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 3)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 3))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 3
+            Width: =106
+            X: =684
+            Y: =392
+      - btnSlot4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 4)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 4)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 4)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 4)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 4)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 4)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 4)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 4))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 4
+            Width: =106
+            X: =798
+            Y: =392
+      - btnSlot5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 5)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 5)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 5)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 5)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 5)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 5)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 5)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 5))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 5
+            Width: =106
+            X: =912
+            Y: =392
+      - btnSlot6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =If(Last(FirstN(colDaySlots, 6)).Start = varSlot, Color.White, cPrimary)
+            DisabledBorderColor: =cLine
+            DisabledColor: =ColorValue("#8A9599")
+            DisabledFill: =cTaken
+            DisplayMode: =If(Last(FirstN(colDaySlots, 6)).Taken, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =If(Last(FirstN(colDaySlots, 6)).Start = varSlot, cPrimary, Color.White)
+            Height: =48
+            HoverColor: =If(Last(FirstN(colDaySlots, 6)).Start = varSlot, Color.White, cPrimary)
+            HoverFill: =If(Last(FirstN(colDaySlots, 6)).Start = varSlot, cPrimary, cTint)
+            OnSelect: =Set(varSlot, Last(FirstN(colDaySlots, 6)).Start)
+            PressedFill: =cPrimary
+            Size: =11
+            Strikethrough: =Last(FirstN(colDaySlots, 6)).Taken
+            Text: |-
+              =With({s: Last(FirstN(colDaySlots, 6))}, s.Start & " – " & Text(Value(Left(s.Start, 2)) + 1, "00") & Right(s.Start, 3))
+            Visible: =!IsBlank(varDay) && CountRows(colDaySlots) >= 6
+            Width: =106
+            X: =1026
+            Y: =392
+      - btnStep1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =cPrimary
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: ="1  Choose a time"
+            Width: =216
+            X: =456
+            Y: =164
+      - btnStep2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(!IsBlank(varSlot), Color.White, cPrimary)
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsBlank(varSlot), cPrimary, cTint)
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: ="2  Tell " & First(Split(varTutor.Title, " ")).Value & " what you need"
+            Width: =228
+            X: =684
+            Y: =164
+      - btnStep3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cMuted
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsBlank(varSlot) && !IsBlank(txtTopic.Text), cPrimary, cTaken)
+            Height: =36
+            OnSelect: =If(!IsBlank(varSlot) && !IsBlank(txtTopic.Text), Color.White, cMuted)
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: ="3  Send request"
+            Width: =212
+            X: =924
+            Y: =164
+      - btnPrev:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisplayMode: =If(varWeekStart > Today(), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.White
+            OnSelect: =Set(varWeekStart, DateAdd(varWeekStart, -7, TimeUnit.Days)); Set(varDay, If(false, Today())); Set(varSlot, ""); Select(btnReload)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="‹"
+            Width: =40
+            X: =900
+            Y: =228
+      - lblWeek:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Size: =11
+            Text: =Day(varWeekStart) & " – " & Text(DateAdd(varWeekStart, 6, TimeUnit.Days), "d mmmm")
+            Width: =148
+            X: =944
+            Y: =228
+      - btnNext:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisplayMode: =If(varWeekStart < DateAdd(Today(), 28, TimeUnit.Days), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.White
+            OnSelect: =Set(varWeekStart, DateAdd(varWeekStart, 7, TimeUnit.Days)); Set(varDay, If(false, Today())); Set(varSlot, ""); Select(btnReload)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =16
+            Text: ="›"
+            Width: =40
+            X: =1096
+            Y: =228
+      - lblHint:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =24
+            Size: =10
+            Text: =If(IsBlank(varDay), "Pick a day to see times.", "Times shown in UK time. Greyed-out times are already booked.")
+            Width: =680
+            X: =456
+            Y: =456
+      - lblSummary:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Size: =18
+            Text: =If(IsBlank(varSlot), "Pick a time", Text(varDay, "ddd d mmm") & " · " & varSlot & " – " & Text(Value(Left(varSlot, 2)) + 1, "00") & Right(varSlot, 3))
+            Width: =420
+            X: =480
+            Y: =1330
+      - lblSummarySub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =28
+            Size: =10
+            Text: ="with " & varTutor.Title & " · " & First(Split(varTutor.Title, " ")).Value & " confirms by email"
+            Width: =420
+            X: =480
+            Y: =1370
+      - lblSubjectKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            Text: ="Subject *"
+            Width: =330
+            X: =456
+            Y: =576
+      - ddSubject:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Height: =44
+            Items: =varTutor.Subjects
+            Items.Value: =Value
+            Size: =11
+            Width: =330
+            X: =456
+            Y: =604
+      - lblTopicKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            Text: ="Topic or module *"
+            Width: =330
+            X: =806
+            Y: =576
+      - txtTopic:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Height: =44
+            HintText: ="e.g. Normalisation 1NF to 3NF"
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =330
+            X: =806
+            Y: =604
+      - lblNotesKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            Text: ="What would you like help with?"
+            Width: =680
+            X: =456
+            Y: =672
+      - txtNotes:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Height: =140
+            HintText: ="e.g. I get stuck on 3NF examples. Can we go through the problem sheet?"
+            Mode: =TextMode.MultiLine
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =680
+            X: =456
+            Y: =700
+      - lblModeKey:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            Text: ="How would you like to meet?"
+            Width: =680
+            X: =456
+            Y: =864
+      - rdoMode:
+          Control: Classic/Radio@2.3.0
+          Properties:
+            Color: =cInk
+            Default: ="Online"
+            Height: =60
+            Items: =["Online", "In person"]
+            Items.Value: =Value
+            Layout: =Layout.Horizontal
+            RadioSelectionFill: =cPrimary
+            Size: =11
+            Width: =388
+            X: =456
+            Y: =892
+      - btnRequest:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            DisplayMode: =If(IsBlank(varSlot) || IsBlank(txtTopic.Text), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =cPrimary
+            Height: =50
+            OnSelect: |-
+              =If(
+                  !IsBlank(LookUp(Bookings, TutorEmail = varTutor.Email && SessionDate = varDay && SlotTime = varSlot && (Status.Value = "Pending" || Status.Value = "Confirmed"))),
+                  Notify("Sorry, that time was just booked. Please pick another.", NotificationType.Error); Set(varSlot, ""); Select(btnReload),
+                  Set(varLastBooking, Patch(Bookings, Defaults(Bookings), {
+                      Title: txtTopic.Text,
+                      TutorEmail: varTutor.Email,
+                      TutorName: varTutor.Title,
+                      StudentEmail: User().Email,
+                      StudentName: User().FullName,
+                      SessionDate: varDay,
+                      SlotTime: varSlot,
+                      Subject: ddSubject.Selected.Value,
+                      Notes: txtNotes.Text,
+                      Mode: {Value: rdoMode.Selected.Value},
+                      Status: {Value: "Pending"}
+                  }));
+                  Reset(txtTopic); Reset(txtNotes); Set(varSlot, ""); Set(varDay, If(false, Today())); Select(btnReload);
+                  Navigate(scrSent, ScreenTransition.Fade)
+              )
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =12
+            Text: ="Request booking  →"
+            Width: =196
+            X: =920
+            Y: =1340

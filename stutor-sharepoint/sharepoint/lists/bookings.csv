@@ -1,0 +1,4 @@
+Topic,TutorEmail,TutorName,StudentEmail,StudentName,SessionDate,SlotTime,Subject,Notes,Mode,Status,TeamsLink
+Normalisation (1NF to 3NF),tutor1@example.ac.uk,Alex Morgan,student1@example.ac.uk,Student One,2026-11-12,12:00,SQL,Struggling with 3NF examples,Online,Confirmed,
+Risk registers and scoring,tutor2@example.ac.uk,Priya Shah,student2@example.ac.uk,Student Two,2026-11-11,21:00,Risk Analysis,How to score likelihood and impact,Online,Pending,
+SQL joins and GROUP BY,tutor1@example.ac.uk,Alex Morgan,student3@example.ac.uk,Student Three,2026-11-17,12:30,SQL,Practice before the lab test,Online,Cancelled,

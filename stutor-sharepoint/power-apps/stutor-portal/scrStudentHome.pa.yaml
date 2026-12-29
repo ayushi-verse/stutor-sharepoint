@@ -1,0 +1,1234 @@
+Screens:
+  scrStudentHome:
+    Properties:
+      BackgroundImage: ='stutor-student-bg'
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =If(IsBlank(varStudentEmail), Set(varStudentEmail, Lower(User().Email)); Set(varStudentName, If(IsBlank(LookUp('Student List', Email = Lower(User().Email))), User().FullName, LookUp('Student List', Email = Lower(User().Email)).Title))); Set(varRating, 0); Set(varFBSent, false); Reset(txtFBComment); Select(btnSReload)
+    Children:
+      - btnSReload:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Height: =10
+            OnSelect: =ClearCollect(colMyBk, Filter(Bookings, Lower(StudentEmail) = varStudentEmail || StudentEmail = "[student]@greenwich.ac.uk")); ClearCollect(colUp, Sort(Filter(colMyBk, SessionDate >= Today() && (Status.Value = "Pending" || Status.Value = "Confirmed")), SessionDate, SortOrder.Ascending)); ClearCollect(colFB, Feedback); Set(varFB, First(Sort(Filter(colMyBk As b, b.Status.Value = "Completed" && IsBlank(LookUp(colFB, Title = b.Title && TutorEmail = b.TutorEmail))), SessionDate, SortOrder.Descending))); ClearCollect(colTutors, FirstN(Filter('Tutor List', Status.Value = "Accepted" || Status.Value = "Approved"), 3)); ClearCollect(colAvAll, Availability)
+            Text: ="reload"
+            Visible: =false
+            Width: =10
+      - lblMeS:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =32
+            Size: =10
+            Text: ="Student  ·  " & varStudentName
+            Width: =480
+            X: =560
+            Y: =24
+      - btnSwitchS:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Navigate(scrSignUp, ScreenTransition.Fade)
+            PressedFill: =cTint
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =9
+            Text: ="Switch role"
+            Width: =112
+            X: =1056
+            Y: =22
+      - lblHello:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.Georgia
+            Height: =60
+            Size: =28
+            Text: =If(Hour(Now()) < 12, "Good morning, ", Hour(Now()) < 18, "Good afternoon, ", "Good evening, ") & First(Split(varStudentName, " ")).Value
+            Width: =740
+            X: =72
+            Y: =108
+      - lblHelloSub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#D7E8E7")
+            Height: =32
+            Size: =11
+            Text: =If(IsEmpty(colUp), "No sessions booked yet. Find a tutor to get started.", CountRows(colUp) & If(CountRows(colUp) = 1, " session", " sessions") & " coming up" & If(CountIf(colUp, Status.Value = "Pending") > 0, ". " & CountIf(colUp, Status.Value = "Pending") & " waiting for the tutor to confirm.", "."))
+            Width: =740
+            X: =72
+            Y: =170
+      - btnHeroFind:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =48
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =cTint
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =11
+            Text: ="Find a tutor"
+            Width: =150
+            X: =820
+            Y: =138
+      - btnHeroBook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorValue("#8FC1C0")
+            BorderThickness: =1
+            Color: =Color.White
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =48
+            HoverColor: =Color.White
+            HoverFill: =RGBA(255, 255, 255, 0.12)
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =RGBA(255, 255, 255, 0.2)
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Size: =11
+            Text: ="Book a session"
+            X: =984
+            Y: =138
+      - lblStatUp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountRows(colUp)
+            Width: =220
+            X: =56
+            Y: =330
+      - lblStatWait:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColorValue("#7A2E0B")
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountIf(colUp, Status.Value = "Pending")
+            Width: =220
+            X: =346
+            Y: =330
+      - lblStatDone:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =CountIf(colMyBk, Status.Value = "Completed")
+            Width: =220
+            X: =636
+            Y: =330
+      - lblStatFB:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =48
+            Size: =28
+            Text: =If(IsBlank(varFB) || varFBSent, 0, 1)
+            Width: =220
+            X: =926
+            Y: =330
+      - btnSeeAll:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Right
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =36
+            HoverColor: =ColorValue("#0A363D")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Launch(If(CountRows(Filter(colMyBk, Lower(StudentEmail) = varStudentEmail)) > 0, urlBookings & "?FilterField1=StudentEmail&FilterValue1=" & EncodeUrl(varStudentEmail), urlBookings))
+            PressedFill: =RGBA(0, 0, 0, 0)
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =10
+            Text: ="See all bookings  →"
+            Width: =180
+            X: =560
+            Y: =436
+      - lblNoUp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =11
+            Text: ="No upcoming sessions yet. Book one with a tutor below."
+            Visible: =IsEmpty(colUp)
+            Width: =676
+            X: =64
+            Y: =500
+      - shpUp1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =112
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 1
+            Width: =676
+            X: =64
+            Y: =488
+      - shpUpDate1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =72
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 1
+            Width: =64
+            X: =82
+            Y: =508
+      - lblUpDow1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, Upper(Text(r.SessionDate, "ddd")))
+            Visible: =CountRows(colUp) >= 1
+            Width: =64
+            X: =82
+            Y: =512
+      - lblUpDay1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =32
+            Size: =20
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, Day(r.SessionDate))
+            Visible: =CountRows(colUp) >= 1
+            Width: =64
+            X: =82
+            Y: =528
+      - lblUpMon1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, Text(r.SessionDate, "mmm"))
+            Visible: =CountRows(colUp) >= 1
+            Width: =64
+            X: =82
+            Y: =560
+      - lblUpTopic1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, r.Title)
+            Visible: =CountRows(colUp) >= 1
+            Width: =300
+            X: =164
+            Y: =516
+      - lblUpSub1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =24
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, r.TutorName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colUp) >= 1
+            Width: =300
+            X: =164
+            Y: =544
+      - btnUpStatus1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledColor: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledFill: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            DisplayMode: =DisplayMode.View
+            Fill: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            Height: =26
+            RadiusBottomLeft: =13
+            RadiusBottomRight: =13
+            RadiusTopLeft: =13
+            RadiusTopRight: =13
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, r.Status.Value)
+            Visible: =CountRows(colUp) >= 1
+            Width: =104
+            X: =476
+            Y: =531
+      - btnUpAct1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", If(IsBlank(r.TeamsLink), Notify("The tutor hasn't added a Teams link yet.", NotificationType.Information), Launch(r.TeamsLink)), Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Cancelled"}}); Notify("Booking cancelled.", NotificationType.Success); Select(btnSReload)))
+            PressedFill: =cTint
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colUp, 1))}, If(r.Status.Value = "Confirmed", "Join on Teams", "Cancel"))
+            Visible: =CountRows(colUp) >= 1
+            Width: =128
+            X: =596
+            Y: =524
+      - shpUp2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =112
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 2
+            Width: =676
+            X: =64
+            Y: =616
+      - shpUpDate2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =72
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 2
+            Width: =64
+            X: =82
+            Y: =636
+      - lblUpDow2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, Upper(Text(r.SessionDate, "ddd")))
+            Visible: =CountRows(colUp) >= 2
+            Width: =64
+            X: =82
+            Y: =640
+      - lblUpDay2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =32
+            Size: =20
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, Day(r.SessionDate))
+            Visible: =CountRows(colUp) >= 2
+            Width: =64
+            X: =82
+            Y: =656
+      - lblUpMon2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, Text(r.SessionDate, "mmm"))
+            Visible: =CountRows(colUp) >= 2
+            Width: =64
+            X: =82
+            Y: =688
+      - lblUpTopic2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, r.Title)
+            Visible: =CountRows(colUp) >= 2
+            Width: =300
+            X: =164
+            Y: =644
+      - lblUpSub2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =24
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, r.TutorName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colUp) >= 2
+            Width: =300
+            X: =164
+            Y: =672
+      - btnUpStatus2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledColor: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledFill: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            DisplayMode: =DisplayMode.View
+            Fill: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            Height: =26
+            RadiusBottomLeft: =13
+            RadiusBottomRight: =13
+            RadiusTopLeft: =13
+            RadiusTopRight: =13
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, r.Status.Value)
+            Visible: =CountRows(colUp) >= 2
+            Width: =104
+            X: =476
+            Y: =659
+      - btnUpAct2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", If(IsBlank(r.TeamsLink), Notify("The tutor hasn't added a Teams link yet.", NotificationType.Information), Launch(r.TeamsLink)), Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Cancelled"}}); Notify("Booking cancelled.", NotificationType.Success); Select(btnSReload)))
+            PressedFill: =cTint
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colUp, 2))}, If(r.Status.Value = "Confirmed", "Join on Teams", "Cancel"))
+            Visible: =CountRows(colUp) >= 2
+            Width: =128
+            X: =596
+            Y: =652
+      - shpUp3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =112
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 3
+            Width: =676
+            X: =64
+            Y: =744
+      - shpUpDate3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTint
+            DisplayMode: =DisplayMode.View
+            Fill: =cTint
+            Height: =72
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colUp) >= 3
+            Width: =64
+            X: =82
+            Y: =764
+      - lblUpDow3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, Upper(Text(r.SessionDate, "ddd")))
+            Visible: =CountRows(colUp) >= 3
+            Width: =64
+            X: =82
+            Y: =768
+      - lblUpDay3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Font: =Font.Georgia
+            Height: =32
+            Size: =20
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, Day(r.SessionDate))
+            Visible: =CountRows(colUp) >= 3
+            Width: =64
+            X: =82
+            Y: =784
+      - lblUpMon3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            Height: =16
+            Size: =8
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, Text(r.SessionDate, "mmm"))
+            Visible: =CountRows(colUp) >= 3
+            Width: =64
+            X: =82
+            Y: =816
+      - lblUpTopic3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, r.Title)
+            Visible: =CountRows(colUp) >= 3
+            Width: =300
+            X: =164
+            Y: =772
+      - lblUpSub3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =24
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, r.TutorName & "  ·  " & Text(r.SessionDate, "ddd d mmm") & "  ·  " & r.SlotTime)
+            Visible: =CountRows(colUp) >= 3
+            Width: =300
+            X: =164
+            Y: =800
+      - btnUpStatus3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTint
+            BorderThickness: =0
+            Color: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledColor: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", cPrimary, ColorValue("#7A2E0B")))
+            DisabledFill: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            DisplayMode: =DisplayMode.View
+            Fill: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", cTint, ColorValue("#FBE3C4")))
+            Height: =26
+            RadiusBottomLeft: =13
+            RadiusBottomRight: =13
+            RadiusTopLeft: =13
+            RadiusTopRight: =13
+            Size: =9
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, r.Status.Value)
+            Visible: =CountRows(colUp) >= 3
+            Width: =104
+            X: =476
+            Y: =787
+      - btnUpAct3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", If(IsBlank(r.TeamsLink), Notify("The tutor hasn't added a Teams link yet.", NotificationType.Information), Launch(r.TeamsLink)), Patch(Bookings, LookUp(Bookings, ID = r.ID), {Status: {Value: "Cancelled"}}); Notify("Booking cancelled.", NotificationType.Success); Select(btnSReload)))
+            PressedFill: =cTint
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({r: Last(FirstN(colUp, 3))}, If(r.Status.Value = "Confirmed", "Join on Teams", "Cancel"))
+            Visible: =CountRows(colUp) >= 3
+            Width: =128
+            X: =596
+            Y: =780
+      - btnLinkFind:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cInk
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =82
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: =""
+            Width: =316
+            X: =824
+            Y: =484
+      - btnLinkBook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cInk
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =82
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: =""
+            Width: =316
+            X: =824
+            Y: =578
+      - btnLinkMyBk:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cInk
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =82
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: =Launch("https://uogcloud.sharepoint.com/sites/COMP1612-CourseWork-Stutor-S-CAM/Lists/Bookings/AllItems.aspx?viewid=c7b6200f%2Da5ab%2D4cbe%2Dae0e%2D2217f4bbed39&as=json")
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: =""
+            Width: =316
+            X: =824
+            Y: =672
+      - btnLinkRes:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cInk
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =82
+            HoverColor: =cInk
+            HoverFill: =RGBA(15, 77, 87, 0.07)
+            OnSelect: =Launch("https://uogcloud.sharepoint.com/sites/COMP1612-CourseWork-Stutor-S-CAM/SitePages/Under-development-page.aspx")
+            PressedFill: =RGBA(15, 77, 87, 0.12)
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =11
+            Text: =""
+            Width: =316
+            X: =824
+            Y: =766
+      - lblFBTitle:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =36
+            Size: =17
+            Text: ="How was your last session?"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =380
+            X: =64
+            Y: =938
+      - lblFBWho:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =cMuted
+            Height: =30
+            Size: =9
+            Text: =varFB.TutorName & "  ·  " & varFB.Title & "  ·  " & Text(varFB.SessionDate, "ddd d mmm")
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =320
+            X: =420
+            Y: =942
+      - btnStar1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varRating >= 1, ColorValue("#E8B04A"), ColorValue("#CFCAC0"))
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            HoverColor: =ColorValue("#E8B04A")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(varRating, 1)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Size: =24
+            Text: ="★"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =46
+            X: =60
+            Y: =982
+      - btnStar2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varRating >= 2, ColorValue("#E8B04A"), ColorValue("#CFCAC0"))
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            HoverColor: =ColorValue("#E8B04A")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(varRating, 2)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Size: =24
+            Text: ="★"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =46
+            X: =108
+            Y: =982
+      - btnStar3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varRating >= 3, ColorValue("#E8B04A"), ColorValue("#CFCAC0"))
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            HoverColor: =ColorValue("#E8B04A")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(varRating, 3)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Size: =24
+            Text: ="★"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =46
+            X: =156
+            Y: =982
+      - btnStar4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varRating >= 4, ColorValue("#E8B04A"), ColorValue("#CFCAC0"))
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            HoverColor: =ColorValue("#E8B04A")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(varRating, 4)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Size: =24
+            Text: ="★"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =46
+            X: =204
+            Y: =982
+      - btnStar5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varRating >= 5, ColorValue("#E8B04A"), ColorValue("#CFCAC0"))
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =50
+            HoverColor: =ColorValue("#E8B04A")
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(varRating, 5)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Size: =24
+            Text: ="★"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =46
+            X: =252
+            Y: =982
+      - txtFBComment:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Color: =cInk
+            Default: =""
+            FocusedBorderColor: =cPrimary
+            Height: =44
+            HintText: ="What helped? Anything to improve? (optional)"
+            HoverBorderColor: =cPrimary
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =500
+            X: =64
+            Y: =1048
+      - btnFBSend:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledColor: =Color.White
+            DisabledFill: =ColorValue("#B7C9CC")
+            DisplayMode: =If(varRating > 0, DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =cPrimary
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: |-
+              =Patch(Feedback, Defaults(Feedback), {Title: varFB.Title, TutorEmail: varFB.TutorEmail, Rating: varRating, Comment: txtFBComment.Text}); Set(varFBSent, true); Select(btnSReload)
+            PressedFill: =cAccent
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =11
+            Text: ="Send feedback"
+            Visible: =!IsBlank(varFB) && !varFBSent
+            Width: =164
+            X: =576
+            Y: =1048
+      - lblFBThanks:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =80
+            Size: =16
+            Text: ="Thanks for your feedback. It goes to your tutor and helps other students choose."
+            Visible: =varFBSent
+            Width: =676
+            X: =64
+            Y: =980
+      - lblFBNone:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Font: =Font.Georgia
+            Height: =80
+            Text: ="No sessions waiting for feedback. After a session is marked Completed you can rate it here."
+            Visible: =IsBlank(varFB) && !varFBSent
+            Width: =676
+            X: =64
+            Y: =980
+      - btnApplyTutor:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            Height: =44
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: =Launch(urlBecomeTutor)
+            PressedFill: =cAccent
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =10
+            Text: ="Apply to be a tutor  →"
+            Width: =220
+            X: =824
+            Y: =1072
+      - shpTut1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =180
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTutors) >= 1
+            Width: =344
+            X: =64
+            Y: =1232
+      - circTut1:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =ColorValue("#CFE3E1")
+            Height: =44
+            Visible: =CountRows(colTutors) >= 1
+            Width: =44
+            X: =84
+            Y: =1250
+      - lblTutIni1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =44
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 1))}, Upper(Left(t.Title, 1) & If(CountRows(Split(Trim(t.Title), " ")) > 1, Left(Last(Split(Trim(t.Title), " ")).Value, 1), Mid(t.Title, 2, 1))))
+            Visible: =CountRows(colTutors) >= 1
+            Width: =44
+            X: =84
+            Y: =1250
+      - lblTutName1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 1))}, t.Title)
+            Visible: =CountRows(colTutors) >= 1
+            Width: =250
+            X: =140
+            Y: =1250
+      - lblTutSubj1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 1))}, Concat(t.Subjects, Value, " · "))
+            Visible: =CountRows(colTutors) >= 1
+            Width: =250
+            X: =140
+            Y: =1274
+      - lblTutSlots1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 1))}, "Weekly slots: " & Concat(Filter(colAvAll, Lower(Title) = Lower(t.Email)), Left(First(Day).Value, 3) & " " & 'Slot Time', "  ·  "))
+            Visible: =CountRows(colTutors) >= 1
+            Width: =304
+            X: =84
+            Y: =1306
+      - btnTutBook1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =cAccent
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 1))}, "Book " & First(Split(t.Title, " ")).Value)
+            Visible: =CountRows(colTutors) >= 1
+            Width: =304
+            X: =84
+            Y: =1356
+      - shpTut2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =180
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTutors) >= 2
+            Width: =344
+            X: =428
+            Y: =1232
+      - circTut2:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =ColorValue("#CFE3E1")
+            Height: =44
+            Visible: =CountRows(colTutors) >= 2
+            Width: =44
+            X: =448
+            Y: =1250
+      - lblTutIni2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =44
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 2))}, Upper(Left(t.Title, 1) & If(CountRows(Split(Trim(t.Title), " ")) > 1, Left(Last(Split(Trim(t.Title), " ")).Value, 1), Mid(t.Title, 2, 1))))
+            Visible: =CountRows(colTutors) >= 2
+            Width: =44
+            X: =448
+            Y: =1250
+      - lblTutName2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 2))}, t.Title)
+            Visible: =CountRows(colTutors) >= 2
+            Width: =250
+            X: =504
+            Y: =1250
+      - lblTutSubj2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 2))}, Concat(t.Subjects, Value, " · "))
+            Visible: =CountRows(colTutors) >= 2
+            Width: =250
+            X: =504
+            Y: =1274
+      - lblTutSlots2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 2))}, "Weekly slots: " & Concat(Filter(colAvAll, Lower(Title) = Lower(t.Email)), Left(First(Day).Value, 3) & " " & 'Slot Time', "  ·  "))
+            Visible: =CountRows(colTutors) >= 2
+            Width: =304
+            X: =448
+            Y: =1306
+      - btnTutBook2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =cAccent
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 2))}, "Book " & First(Split(t.Title, " ")).Value)
+            Visible: =CountRows(colTutors) >= 2
+            Width: =304
+            X: =448
+            Y: =1356
+      - shpTut3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =Color.White
+            DisplayMode: =DisplayMode.View
+            Fill: =Color.White
+            Height: =180
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Size: =10
+            Text: =""
+            Visible: =CountRows(colTutors) >= 3
+            Width: =344
+            X: =792
+            Y: =1232
+      - circTut3:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =ColorValue("#CFE3E1")
+            Height: =44
+            Visible: =CountRows(colTutors) >= 3
+            Width: =44
+            X: =812
+            Y: =1250
+      - lblTutIni3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Height: =44
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 3))}, Upper(Left(t.Title, 1) & If(CountRows(Split(Trim(t.Title), " ")) > 1, Left(Last(Split(Trim(t.Title), " ")).Value, 1), Mid(t.Title, 2, 1))))
+            Visible: =CountRows(colTutors) >= 3
+            Width: =44
+            X: =812
+            Y: =1250
+      - lblTutName3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 3))}, t.Title)
+            Visible: =CountRows(colTutors) >= 3
+            Width: =250
+            X: =868
+            Y: =1250
+      - lblTutSubj3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =22
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 3))}, Concat(t.Subjects, Value, " · "))
+            Visible: =CountRows(colTutors) >= 3
+            Width: =250
+            X: =868
+            Y: =1274
+      - lblTutSlots3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Size: =9
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 3))}, "Weekly slots: " & Concat(Filter(colAvAll, Lower(Title) = Lower(t.Email)), Left(First(Day).Value, 3) & " " & 'Slot Time', "  ·  "))
+            Visible: =CountRows(colTutors) >= 3
+            Width: =304
+            X: =812
+            Y: =1306
+      - btnTutBook3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: =Launch(urlBookSession)
+            PressedFill: =cAccent
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =10
+            Text: |-
+              =With({t: Last(FirstN(colTutors, 3))}, "Book " & First(Split(t.Title, " ")).Value)
+            Visible: =CountRows(colTutors) >= 3
+            Width: =304
+            X: =812
+            Y: =1356

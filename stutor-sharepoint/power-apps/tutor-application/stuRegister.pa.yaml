@@ -1,0 +1,981 @@
+Screens:
+  stuRegister:
+    Properties:
+      BackgroundImage: ='stutor-register-bg-v2'
+      Fill: =If(!IsBlank(txtBio.Text) && chkAgree.Value, cPrimary, cTint)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =ClearCollect(colSubj, Choices('Tutor List'.Subjects)); Clear(colSubj);
+        ClearCollect(colLev, Choices('Tutor List'.Levels)); Clear(colLev);
+        ClearCollect(colSlots, {Day: "Monday", Time: "17:00"}); Clear(colSlots);
+        Set(varExisting, LookUp('Tutor List', Email = User().Email));
+        Reset(txtCourse); Reset(txtBio); Reset(chkAgree)
+    Children:
+      - btnStep1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(!IsBlank(txtCourse.Text), Color.White, cPrimary)
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsBlank(txtCourse.Text), cPrimary, cTint)
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =10
+            Text: ="1  About you"
+            Width: =164
+            X: =456
+            Y: =164
+      - btnStep2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(!IsEmpty(colSubj) && !IsEmpty(colLev), Color.White, cPrimary)
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsEmpty(colSubj) && !IsEmpty(colLev), cPrimary, cTint)
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =10
+            Text: ="2  What you teach"
+            Width: =164
+            X: =628
+            Y: =164
+      - btnStep3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(!IsEmpty(colSlots), Color.White, cPrimary)
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsEmpty(colSlots), cPrimary, cTint)
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =10
+            Text: ="3  When you're free"
+            Width: =164
+            X: =800
+            Y: =164
+      - btnStep4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(!IsBlank(txtBio.Text) && chkAgree.Value, Color.White, cPrimary)
+            DisplayMode: =DisplayMode.View
+            Fill: =If(!IsBlank(txtBio.Text) && chkAgree.Value, cPrimary, cTint)
+            Height: =36
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =10
+            Text: ="4  Your profile"
+            Width: =164
+            X: =972
+            Y: =164
+      - txtName:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Fill: =Color.White
+            Height: =44
+            HintText: ="e.g. Ayushi"
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =330
+            X: =456
+            Y: =288
+      - txtEmail:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Fill: =Color.White
+            Height: =44
+            HintText: ="e.g. ab1234c@gre.ac.uk"
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =330
+            X: =806
+            Y: =288
+      - txtCourse:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Height: =44
+            HintText: ="e.g. MSc Data Science"
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =330
+            X: =456
+            Y: =392
+      - ddYear:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Height: =44
+            Items: =Choices('Tutor List'.YearOfStudy)
+            Items.Value: =Value
+            Size: =11
+            Width: =330
+            X: =806
+            Y: =392
+      - btnSubj1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 1))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 1)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 1
+            X: =456
+            Y: =542
+      - btnSubj2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 2))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 2)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 2
+            X: =628
+            Y: =542
+      - btnSubj3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 3))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 3)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 3
+            X: =800
+            Y: =542
+      - btnSubj4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 4))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 4)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 4
+            X: =972
+            Y: =542
+      - btnSubj5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 5))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 5)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 5
+            X: =456
+            Y: =590
+      - btnSubj6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 6))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 6)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 6
+            X: =628
+            Y: =590
+      - btnSubj7:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 7))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 7)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 7
+            X: =800
+            Y: =590
+      - btnSubj8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value in colSubj.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value in colSubj.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value in colSubj.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value in colSubj.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value in colSubj.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Subjects), 8))}, If(c.Value in colSubj.Value, Remove(colSubj, LookUp(colSubj, Value = c.Value)), Collect(colSubj, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Subjects), 8)).Value
+            Visible: =CountRows(Choices('Tutor List'.Subjects)) >= 8
+            X: =972
+            Y: =590
+      - btnLevel1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 1)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 1)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 1)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 1)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 1)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 1))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 1)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 1
+            Width: =106
+            X: =456
+            Y: =672
+      - btnLevel2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 2)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 2)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 2)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 2)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 2)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 2))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 2)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 2
+            Width: =106
+            X: =570
+            Y: =672
+      - btnLevel3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 3)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 3)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 3)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 3)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 3)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 3))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 3)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 3
+            Width: =106
+            X: =800
+            Y: =672
+      - btnLevel4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 4)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 4)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 4)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 4)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 4)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 4))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 4)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 4
+            Width: =106
+            X: =684
+            Y: =672
+      - btnLevel5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 5)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 5)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 5)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 5)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 5)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 5))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 5)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 5
+            Width: =106
+            X: =912
+            Y: =672
+      - btnLevel6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 6)).Value in colLev.Value, cPrimary, ColorValue("#CFCAC0"))
+            BorderThickness: =1
+            Color: =If(Last(FirstN(Choices('Tutor List'.Levels), 6)).Value in colLev.Value, Color.White, cInk)
+            Fill: =If(Last(FirstN(Choices('Tutor List'.Levels), 6)).Value in colLev.Value, cPrimary, Color.White)
+            HoverColor: =If(Last(FirstN(Choices('Tutor List'.Levels), 6)).Value in colLev.Value, Color.White, cInk)
+            HoverFill: =If(Last(FirstN(Choices('Tutor List'.Levels), 6)).Value in colLev.Value, cPrimary, cTint)
+            OnSelect: |-
+              =With({c: Last(FirstN(Choices('Tutor List'.Levels), 6))}, If(c.Value in colLev.Value, Remove(colLev, LookUp(colLev, Value = c.Value)), Collect(colLev, c)))
+            PressedFill: =cPrimary
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Last(FirstN(Choices('Tutor List'.Levels), 6)).Value
+            Visible: =CountRows(Choices('Tutor List'.Levels)) >= 6
+            Width: =106
+            X: =1026
+            Y: =672
+      - rdoMode:
+          Control: Classic/Radio@2.3.0
+          Properties:
+            Color: =cInk
+            Default: ="Online"
+            Height: =50
+            Items: =Choices('Tutor List'.Modes)
+            Items.Value: =Value
+            Layout: =Layout.Horizontal
+            RadioSelectionFill: =cPrimary
+            Size: =11
+            Width: =420
+            X: =456
+            Y: =756
+      - ddDay:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Height: =44
+            Items: =Choices(Availability.Day)
+            Items.Value: =Value
+            Size: =11
+            Width: =220
+            X: =456
+            Y: =896
+      - ddTime:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: ="17:00"
+            Height: =44
+            Items: =["09:00", "10:00", "11:00", "12:00", "12:30", "13:00", "14:00", "14:30", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"]
+            Items.Value: =Value
+            Size: =11
+            Width: =160
+            X: =688
+            Y: =896
+      - btnAddSlot:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =44
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =If(!IsBlank(LookUp(colSlots, Day = ddDay.Selected.Value && Time = ddTime.Selected.Value)), Notify("You've already added that slot.", NotificationType.Warning), CountRows(colSlots) >= 8, Notify("You can add up to 8 slots.", NotificationType.Warning), Collect(colSlots, {Day: ddDay.Selected.Value, Time: ddTime.Selected.Value}))
+            RadiusBottomLeft: =22
+            RadiusBottomRight: =22
+            RadiusTopLeft: =22
+            RadiusTopRight: =22
+            Size: =11
+            Text: ="+ Add slot"
+            Width: =140
+            X: =860
+            Y: =896
+      - lblNoSlots:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Height: =36
+            Size: =11
+            Text: ="No slots yet. Add at least one."
+            Visible: =IsEmpty(colSlots)
+            Width: =500
+            X: =456
+            Y: =956
+      - btnSlot1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 1)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 1))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 1
+            X: =456
+            Y: =956
+      - btnSlot2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 2)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 2))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 2
+            X: =628
+            Y: =956
+      - btnSlot3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 3)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 3))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 3
+            X: =800
+            Y: =956
+      - btnSlot4:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 4)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 4))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 4
+            X: =972
+            Y: =956
+      - btnSlot5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 5)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 5))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 5
+            X: =456
+            Y: =1000
+      - btnSlot6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 6)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 6))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 6
+            X: =628
+            Y: =1000
+      - btnSlot7:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 7)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 7))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 7
+            X: =800
+            Y: =1000
+      - btnSlot8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =cPrimary
+            Fill: =cTint
+            Height: =36
+            HoverColor: =cPrimary
+            HoverFill: =ColorValue("#CFE3E1")
+            OnSelect: =Remove(colSlots, Last(FirstN(colSlots, 8)))
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Size: =11
+            Text: |-
+              =With({s: Last(FirstN(colSlots, 8))}, Left(s.Day, 3) & " · " & s.Time & "     ×")
+            Tooltip: ="Remove this slot"
+            Visible: =CountRows(colSlots) >= 8
+            X: =972
+            Y: =1000
+      - txtBio:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            Height: =84
+            HintText: ="e.g. MSc student who loves making SQL and databases click"
+            Mode: =TextMode.MultiLine
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Width: =680
+            X: =456
+            Y: =1134
+      - chkAgree:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            CheckboxBackgroundFill: =If(Self.Value, cPrimary, Color.White)
+            CheckboxBorderColor: =cPrimary
+            CheckmarkFill: =Color.White
+            Color: =cInk
+            Height: =40
+            Size: =11
+            Text: ="I agree to the tutor code of conduct and to my name, course and bio being shown to students."
+            Width: =680
+            X: =452
+            Y: =1301
+      - lblAppSummary:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Font: =Font.Georgia
+            Height: =36
+            Size: =18
+            Text: =Text(CountRows(colSubj)) & If(CountRows(colSubj) = 1, " subject", " subjects") & " · " & Text(CountRows(colSlots)) & If(CountRows(colSlots) = 1, " slot", " slots") & " a week"
+            Width: =420
+            X: =456
+            Y: =1352
+      - lblAppSub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =If(StartsWith(Self.Text, "Still") || StartsWith(Self.Text, "This email"), ColorValue("#9A3412"), cMuted)
+            Size: =10
+            Text: |-
+              =With({e: Lower(Trim(txtEmail.Text))},
+                If(!IsBlank(LookUp('Tutor List', Email = e)), "This email has already applied.",
+                  With({missing: Concat(Filter(Table(
+                      {n: "name", ok: !IsBlank(txtName.Text)},
+                      {n: "a @gre.ac.uk email", ok: IsMatch(e, ".+@(gre|greenwich)\.ac\.uk")},
+                      {n: "course", ok: !IsBlank(txtCourse.Text)},
+                      {n: "a subject", ok: !IsEmpty(colSubj)},
+                      {n: "a level", ok: !IsEmpty(colLev)},
+                      {n: "a weekly slot", ok: !IsEmpty(colSlots)},
+                      {n: "a bio", ok: !IsBlank(txtBio.Text)},
+                      {n: "the agree tick", ok: chkAgree.Value}), !ok), n, ", ")},
+                    If(IsBlank(missing), rdoMode.Selected.Value & " · ready to submit", "Still needed: " & missing))))
+            Width: =420
+            X: =480
+            Y: =1460
+      - btnSubmit:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledColor: =Color.White
+            DisabledFill: =ColorValue("#B7C9CC")
+            DisplayMode: =If(!IsBlank(txtName.Text) && IsMatch(Lower(Trim(txtEmail.Text)), ".+@(gre|greenwich)\.ac\.uk") && !IsBlank(txtCourse.Text) && !IsEmpty(colSubj) && !IsEmpty(colLev) && !IsEmpty(colSlots) && !IsBlank(txtBio.Text) && chkAgree.Value && IsBlank(LookUp('Tutor List', Email = Lower(Trim(txtEmail.Text)))), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =cPrimary
+            Height: =50
+            OnSelect: |-
+              =Set(varApp, Patch('Tutor List', Defaults('Tutor List'), {Title: txtName.Text, Email: Lower(Trim(txtEmail.Text)), 'Course ': txtCourse.Text, YearOfStudy: ddYear.Selected, Subjects: colSubj, Levels: colLev, Modes: rdoMode.Selected, Bio: txtBio.Text, Status: {Value: "Pending"}}));
+              ForAll(colSlots As s, Patch(Availability, Defaults(Availability), {Title: Lower(Trim(txtEmail.Text)), Day: Table({Value: s.Day}), 'Slot Time': s.Time}));
+              Navigate(scrRegSent, ScreenTransition.Fade)
+            RadiusBottomLeft: =25
+            RadiusBottomRight: =25
+            RadiusTopLeft: =25
+            RadiusTopRight: =25
+            Size: =12
+            Text: ="Submit application  →"
+            Width: =204
+            X: =912
+            Y: =1345
+      - txtOtherSubj:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Default: =""
+            HintText: ="Other subject…"
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Width: =220
+            X: =628
+            Y: =590
+      - btnAddSubj:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            DisplayMode: =If(IsBlank(Trim(txtOtherSubj.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: |-
+              =If(Lower(Trim(txtOtherSubj.Text)) in Lower(colSubj.Value), Notify("You've already added that subject.", NotificationType.Warning), Collect(colSubj, {Value: Trim(txtOtherSubj.Text)})); Reset(txtOtherSubj)
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: ="+ Add"
+            Width: =96
+            X: =856
+            Y: =590
+      - btnCustomSubj:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            Fill: =cPrimary
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: =RemoveIf(colSubj, !(Value in Choices('Tutor List'.Subjects).Value))
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Size: =11
+            Text: =Concat(Filter(colSubj, !(Value in Choices('Tutor List'.Subjects).Value)), Value, ", ") & "   ×"
+            Tooltip: ="Tap to remove your own subjects"
+            Visible: =!IsEmpty(Filter(colSubj, !(Value in Choices('Tutor List'.Subjects).Value)))
+            Width: =172
+            X: =964
+            Y: =590
+      - lblEmailHint:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Fill: =Color.White
+            Height: =23
+            Size: =9
+            Text: ="Use your university email (ending @gre.ac.uk) so we can link your bookings to you."
+            Width: =664
+            X: =452
+            Y: =338
+      - frmEvidence:
+          Control: Form@2.4.4
+          Variant: Classic
+          Layout: Vertical
+          Properties:
+            BorderColor: =RGBA(245, 245, 245, 1)
+            DataSource: ='Tutor List'
+            DefaultMode: =FormMode.New
+            Fill: =RGBA(230, 230, 230, 1)
+            Height: =46
+            Width: =401
+            X: =458
+            Y: =1252
+          Children:
+            - cardEvidence:
+                Control: TypedDataCard@1.0.8
+                Variant: ClassicAttachmentsEdit
+                Properties:
+                  BorderColor: =ColorValue("#CFCAC0")
+                  BorderStyle: =BorderStyle.Dashed
+                  BorderThickness: =2
+                  DataField: ="{Attachments}"
+                  Default: =ThisItem.Attachments
+                  DisplayName: =DataSourceInfo([@'Tutor List'],DataSourceInfo.DisplayName,Attachments)
+                  Fill: =cPrimary
+                  Height: =47
+                  Required: =false
+                  Update: =attEvidence.Attachments
+                  Visible: =false
+                  Width: =401
+                  X: =0
+                  Y: =0
+                Children:
+                  - DataCardKey10:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =34
+                        PaddingLeft: =0
+                        Text: =Parent.DisplayName
+                        Visible: =false
+                        Width: =Parent.Width - 60
+                        Wrap: =false
+                        X: =30
+                        Y: =10
+                  - attEvidence:
+                      Control: Attachments@2.3.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        DisplayMode: =Parent.DisplayMode
+                        Fill: =Color.White
+                        Font: =Font.'Segoe UI'
+                        Height: =0
+                        HoverColor: =RGBA(50, 49, 48, 1)
+                        HoverFill: =RGBA(245, 245, 245, 1)
+                        ItemColor: =RGBA(0, 0, 0, 1)
+                        ItemFill: =RGBA(0, 120, 212, 1)
+                        ItemHoverColor: =RGBA(50, 49, 48, 1)
+                        ItemHoverFill: =RGBA(245, 245, 245, 1)
+                        ItemSpacing: =12
+                        Items: =Parent.Default
+                        NoAttachmentsColor: =RGBA(161, 159, 157, 1)
+                        PaddingBottom: =5
+                        PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 120, 212, 1)
+                        Tooltip: =Parent.DisplayName
+                        Width: =401
+                        Y: =DataCardKey10.Y + DataCardKey10.Height + 5
+                  - ErrorMessage10:
+                      Control: Label@2.5.1
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(168, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(168, 0, 0, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =10
+                        Live: =Live.Assertive
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Text: =Parent.Error
+                        Visible: =Parent.DisplayMode=DisplayMode.Edit
+                        Width: =Parent.Width - 60
+                        X: =30
+                        Y: =attEvidence.Y + attEvidence.Height
+                  - StarVisible10:
+                      Control: Label@2.5.1
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =DataCardKey10.Height
+                        PaddingLeft: =0
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Wrap: =false
+                        Y: =DataCardKey10.Y
+      - lblEvidenceOptional:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Fill: =Color.White
+            Height: =22
+            Size: =9
+            Text: ="Evidence (optional)   upload your latest transcript or report card (PDF or photo, max 10 MB)"
+            Width: =690
+            X: =452
+            Y: =1232
+      - lblEvidenceOptional_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Fill: =Color.White
+            Height: =22
+            Size: =9
+            Text: ="Evidence (optional)   upload your latest transcript or report card (PDF or photo, max 10 MB)"
+            Width: =690
+            X: =452
+            Y: =1232

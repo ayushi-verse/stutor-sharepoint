@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "8px"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "@currentField",
+      "style": {
+        "padding": "2px 12px",
+        "border-radius": "12px",
+        "font-weight": "600",
+        "font-size": "12px",
+        "background-color": "=if(@currentField == 'Approved', '#E5F4E4', if(@currentField == 'Rejected', '#FBEBEB', '#F9EEDA'))",
+        "color": "=if(@currentField == 'Approved', '#1E6B34', if(@currentField == 'Rejected', '#9B2C2C', '#8A5A00'))"
+      }
+    },
+    {
+      "elmType": "button",
+      "txtContent": "Accept",
+      "customRowAction": {
+        "action": "setValue",
+        "actionInput": {
+          "Choice": "Approved"
+        }
+      },
+      "style": {
+        "display": "=if(@currentField == 'Pending', 'inline-block', 'none')",
+        "background-color": "#0F4D57",
+        "color": "#FFFFFF",
+        "border": "none",
+        "border-radius": "14px",
+        "padding": "4px 12px",
+        "cursor": "pointer"
+      }
+    },
+    {
+      "elmType": "button",
+      "txtContent": "Reject",
+      "customRowAction": {
+        "action": "setValue",
+        "actionInput": {
+          "Choice": "Rejected"
+        }
+      },
+      "style": {
+        "display": "=if(@currentField == 'Pending', 'inline-block', 'none')",
+        "background-color": "#FFFFFF",
+        "color": "#9B2C2C",
+        "border": "1px solid #9B2C2C",
+        "border-radius": "14px",
+        "padding": "4px 12px",
+        "cursor": "pointer"
+      }
+    }
+  ]
+}

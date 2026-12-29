@@ -1,0 +1,354 @@
+Screens:
+  scrSignUp:
+    Properties:
+      BackgroundImage: ='stutor-signup-bg'
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =Set(varRole, "student"); Set(varMyTutor, LookUp('Tutor List', Email = Lower(User().Email))); Reset(txtSName); Reset(txtSEmail); Reset(txtSCourse)
+    Children:
+      - lblSignedIn:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =cMuted
+            Height: =32
+            Size: =10
+            Text: ="Signed in as " & User().FullName
+            Width: =568
+            X: =600
+            Y: =24
+      - btnRoleStudent:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(varRole = "student", cPrimary, cLine)
+            BorderThickness: =If(varRole = "student", 2, 1)
+            Fill: =If(varRole = "student", RGBA(15, 77, 87, 0.06), RGBA(0, 0, 0, 0))
+            Height: =176
+            HoverBorderColor: =cPrimary
+            HoverFill: =RGBA(15, 77, 87, 0.05)
+            OnSelect: =Set(varRole, "student")
+            PressedFill: =RGBA(15, 77, 87, 0.1)
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Text: =""
+            Width: =272
+            X: =576
+            Y: =262
+      - circTickStudent:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =cPrimary
+            Height: =26
+            Visible: =varRole = "student"
+            Width: =26
+            X: =806
+            Y: =278
+      - lblTickStudent:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: ="✓"
+            Visible: =varRole = "student"
+            Width: =26
+            X: =806
+            Y: =278
+      - btnRoleTutor:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =If(varRole = "tutor", cPrimary, cLine)
+            BorderThickness: =If(varRole = "tutor", 2, 1)
+            Fill: =If(varRole = "tutor", RGBA(15, 77, 87, 0.06), RGBA(0, 0, 0, 0))
+            Height: =176
+            HoverBorderColor: =cPrimary
+            HoverFill: =RGBA(15, 77, 87, 0.05)
+            OnSelect: =Set(varRole, "tutor")
+            PressedFill: =RGBA(15, 77, 87, 0.1)
+            RadiusBottomLeft: =16
+            RadiusBottomRight: =16
+            RadiusTopLeft: =16
+            RadiusTopRight: =16
+            Text: =""
+            Width: =272
+            X: =864
+            Y: =262
+      - circTickTutor:
+          Control: Circle@2.3.0
+          Properties:
+            Fill: =cPrimary
+            Height: =26
+            Visible: =varRole = "tutor"
+            Width: =26
+            X: =1094
+            Y: =278
+      - lblTickTutor:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =11
+            Text: ="✓"
+            Visible: =varRole = "tutor"
+            Width: =26
+            X: =1094
+            Y: =278
+      - lblAbout:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="About you"
+            Visible: =varRole = "student"
+            Width: =400
+            X: =576
+            Y: =488
+      - lblSNameCap:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =9
+            Text: ="Full name *"
+            Visible: =varRole = "student"
+            Width: =272
+            X: =576
+            Y: =522
+      - lblSEmailCap:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =9
+            Text: ="University email *"
+            Visible: =varRole = "student"
+            Width: =272
+            X: =864
+            Y: =522
+      - lblSCourseCap:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =9
+            Text: ="Course *"
+            Visible: =varRole = "student"
+            Width: =272
+            X: =576
+            Y: =612
+      - lblSYearCap:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =9
+            Text: ="Year of study *"
+            Visible: =varRole = "student"
+            Width: =272
+            X: =864
+            Y: =612
+      - txtSName:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Color: =cInk
+            Default: =""
+            FocusedBorderColor: =cPrimary
+            Height: =44
+            HintText: ="e.g. Alex Morgan"
+            HoverBorderColor: =cPrimary
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Visible: =varRole = "student"
+            Width: =272
+            X: =576
+            Y: =546
+      - txtSEmail:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Color: =cInk
+            Default: =""
+            FocusedBorderColor: =cPrimary
+            Height: =44
+            HintText: ="ab1234c@gre.ac.uk"
+            HoverBorderColor: =cPrimary
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Visible: =varRole = "student"
+            Width: =272
+            X: =864
+            Y: =546
+      - txtSCourse:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            Color: =cInk
+            Default: =""
+            FocusedBorderColor: =cPrimary
+            Height: =44
+            HintText: ="e.g. BSc Computer Science"
+            HoverBorderColor: =cPrimary
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Visible: =varRole = "student"
+            Width: =272
+            X: =576
+            Y: =636
+      - ddSYear:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =ColorValue("#CFCAC0")
+            ChevronBackground: =Color.White
+            ChevronFill: =cPrimary
+            Color: =cInk
+            Height: =44
+            Items: =Choices('Student List'.YearOfStudy)
+            Items.Value: =Value
+            SelectionFill: =cPrimary
+            Size: =11
+            Visible: =varRole = "student"
+            Width: =272
+            X: =864
+            Y: =636
+      - lblSNote:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cMuted
+            Size: =9
+            Text: ="Tutors you book will see your name, course and the notes you add to a booking."
+            Visible: =varRole = "student"
+            Width: =560
+            X: =576
+            Y: =694
+      - lblBefore:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Before you apply"
+            Visible: =varRole = "tutor"
+            Width: =400
+            X: =576
+            Y: =488
+      - shpTutorInfo:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cTaken
+            BorderThickness: =0
+            Color: =cInk
+            DisabledColor: =cInk
+            DisabledFill: =cTaken
+            DisplayMode: =DisplayMode.View
+            Fill: =cTaken
+            Height: =196
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Size: =10
+            Text: =""
+            Visible: =varRole = "tutor"
+            Width: =560
+            X: =576
+            Y: =526
+      - lblTutorInfo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =cInk
+            Height: =170
+            Size: =10
+            Text: ="The tutor application asks for:" & Char(10) & Char(10) & "1   Your course and year of study" & Char(10) & "2   The subjects and levels you can teach" & Char(10) & "3   Your weekly free slots and a short bio" & Char(10) & Char(10) & "The coordinator reviews every application and emails you the outcome."
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =varRole = "tutor"
+            Width: =512
+            X: =600
+            Y: =540
+      - btnCreate:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledColor: =Color.White
+            DisabledFill: =ColorValue("#B7C9CC")
+            DisplayMode: =If(varRole = "tutor", If(IsBlank(varMyTutor) || varMyTutor.Status.Value = "Accepted", DisplayMode.Edit, DisplayMode.Disabled), If(!IsBlank(Trim(txtSName.Text)) && IsMatch(Lower(Trim(txtSEmail.Text)), ".+@(gre|greenwich)\.ac\.uk") && !IsBlank(Trim(txtSCourse.Text)), DisplayMode.Edit, DisplayMode.Disabled))
+            Fill: =cPrimary
+            Height: =52
+            HoverColor: =Color.White
+            HoverFill: =cAccent
+            OnSelect: |-
+              =If(varRole = "tutor", If(IsBlank(varMyTutor), Launch(urlBecomeTutor), Set(varTutor, varMyTutor); Navigate(scrTutorHome, ScreenTransition.Fade)), If(IsBlank(LookUp('Student List', Email = Lower(Trim(txtSEmail.Text)))), Patch('Student List', Defaults('Student List'), {Title: Trim(txtSName.Text), Email: Lower(Trim(txtSEmail.Text)), Course: Trim(txtSCourse.Text), YearOfStudy: ddSYear.Selected})); Set(varStudentEmail, Lower(Trim(txtSEmail.Text))); Set(varStudentName, Trim(txtSName.Text)); Navigate(scrStudentHome, ScreenTransition.Fade))
+            PressedFill: =cAccent
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Size: =12
+            Text: =If(varRole = "student", "Create my student profile  →", IsBlank(varMyTutor), "Continue to tutor application  →", varMyTutor.Status.Value in ["Accepted", "Approved"], "Go to my tutor dashboard  →", varMyTutor.Status.Value = "Pending", "Your application is under review", "Your application was not accepted")
+            Width: =560
+            X: =576
+            Y: =748
+      - btnDemoStudent:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =46
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Set(varStudentEmail, Lower(User().Email)); Set(varStudentName, User().FullName); Navigate(scrStudentHome, ScreenTransition.Fade)
+            PressedFill: =cTint
+            RadiusBottomLeft: =23
+            RadiusBottomRight: =23
+            RadiusTopLeft: =23
+            RadiusTopRight: =23
+            Size: =11
+            Text: ="Continue as Student"
+            Width: =256
+            X: =598
+            Y: =940
+      - btnDemoTutor:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =cPrimary
+            BorderThickness: =1
+            Color: =cPrimary
+            Fill: =Color.White
+            Height: =46
+            HoverColor: =cPrimary
+            HoverFill: =cTint
+            OnSelect: =Set(varTutor, Blank()); Navigate(scrTutorHome, ScreenTransition.Fade)
+            PressedFill: =cTint
+            RadiusBottomLeft: =23
+            RadiusBottomRight: =23
+            RadiusTopLeft: =23
+            RadiusTopRight: =23
+            Size: =11
+            Text: ="Continue as Tutor"
+            Width: =256
+            X: =870
+            Y: =940
